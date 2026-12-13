@@ -1,3 +1,4 @@
+import { DemoDisclosure } from "@/components/demo-disclosure";
 import { demoAsset } from "../demo-paths";
 import type { Metadata } from 'next';
 import '@fontsource-variable/cormorant-garamond';
@@ -18,5 +19,5 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="en"><body><Header /><main id="main">{children}</main><Footer /><Reveals /></body></html>;
+  return <html lang="en"><body><DemoDisclosure service="hospitality" /><div style={{ position: "relative" }}><Header /><main id="main">{children}</main></div><Footer /><Reveals /></body></html>;
 }

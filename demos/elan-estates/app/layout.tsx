@@ -1,3 +1,4 @@
+import { DemoDisclosure } from "@/components/demo-disclosure";
 import { demoAsset } from "../demo-paths";
 import type { Metadata } from "next";
 import localFont from "next/font/local";
@@ -33,6 +34,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return <html lang="en" className={`${display.variable} ${sans.variable}`}><body id="top">
     <a className="skip-link" href="#main">Skip to content</a>
+    <DemoDisclosure service="real-estate" />
     <SiteHeader /><main id="main">{children}</main><SiteFooter /><Reveals />
   </body></html>;
 }

@@ -25,7 +25,7 @@ export function CollectionFilters({ initialLocation }: { initialLocation: string
   const fields: { name: keyof Filters; label: string; all: string; options: { label: string; value: string }[] }[] = [
     { name: "location", label: "Location", all: "All locations", options: locations.map((value) => ({ label: value, value })) },
     { name: "type", label: "Property type", all: "All types", options: propertyTypes.map((value) => ({ label: value, value })) },
-    { name: "price", label: "Price range", all: "Any price", options: priceRanges.map(({ label }, index) => ({ label, value: String(index) })) },
+    { name: "price", label: "Illustrative price range", all: "Any price", options: priceRanges.map(({ label }, index) => ({ label, value: String(index) })) },
     { name: "beds", label: "Bedrooms", all: "Any bedrooms", options: [3, 4, 5, 6].map((value) => ({ label: `${value}+ bedrooms`, value: String(value) })) },
   ];
   return <>

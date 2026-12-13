@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 
 export default function WorkPage() {
   return <>
-    <PageIntro label="Portfolio" title="Selected work." description="Explore three fictional brands through their live websites, from discovering a property or project to making an enquiry." />
+    <PageIntro label="Portfolio" title="Selected work." description="Explore three fictional brands created by RayneOps to show how different businesses can present their work, help customers find what they need and turn interest into an enquiry." />
     <section className="shell section work-projects" aria-label="Demonstration projects"><ProjectGrid detailed /></section>
     <ContactBanner />
   </>;

@@ -12,11 +12,11 @@ const sans = localFont({
 });
 
 const productionHost = process.env.VERCEL_PROJECT_PRODUCTION_URL;
-const description = "RayneOps builds premium websites, AI automation and digital systems that help businesses attract customers and improve operations.";
+const description = "RayneOps designs and develops premium business websites for real estate, architecture, hospitality and other industries.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.SITE_URL || (productionHost ? `https://${productionHost}` : "http://localhost:3000")),
-  title: { default: "RayneOps | Websites, AI & Automation", template: "%s | RayneOps" },
+  title: { default: "RayneOps | Premium Website Design & Development", template: "%s | RayneOps" },
   description,
   icons: { icon: "/brand/icon.svg" },
   openGraph: { type: "website", siteName: "RayneOps", description, images: ["/brand/hero.webp"] },

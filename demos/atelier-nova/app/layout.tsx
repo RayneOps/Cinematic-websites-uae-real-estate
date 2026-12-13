@@ -1,3 +1,4 @@
+import { DemoDisclosure } from "@/components/demo-disclosure";
 import { demoAsset } from "../demo-paths";
 import type { Metadata } from 'next';
 import localFont from 'next/font/local';
@@ -36,6 +37,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     <html lang="en" className={`${instrument.variable} ${dmSans.variable}`}>
       <body>
         <a className="skip-link" href="#main-content">Skip to content</a>
+        <DemoDisclosure service="architecture" />
         <Navigation />
         <main id="main-content" tabIndex={-1}>{children}</main>
         <Footer />

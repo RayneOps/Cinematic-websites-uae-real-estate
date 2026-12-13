@@ -21,7 +21,7 @@ const principles = [
 ];
 
 const ecosystem = [
-  { name: "RayneOps", detail: "The parent technology and digital solutions brand, bringing together web experiences, AI and automation.", href: "/about" },
+  { name: "RayneOps", detail: "A studio designing and developing premium websites for businesses.", href: "/about" },
   { name: "ProspectOS", detail: "An AI-powered go-to-market and business growth platform." },
   { name: "NovrSOC", detail: "A security operations and vulnerability management ecosystem." },
   { name: "RayneOps Academy", detail: "An initiative focused on technology education." },
@@ -66,7 +66,7 @@ export default function FounderPage() {
         <div className={styles.prose}>
           <p>My background is in mechatronics engineering. I’m drawn to robotics and autonomous systems because they bring mechanical design, electronics and software together. AI adds a question I keep coming back to. How can a system make better decisions in the conditions it actually operates in?</p>
           <p>That curiosity also drives my interest in building technology products and businesses. I like taking an idea far enough to see what happens when someone tries to use it, then working out what needs to change.</p>
-          <p>RayneOps is where I bring those interests together. It gives me a place to turn experiments in software, AI and automation into digital tools that address the problems businesses and their customers face.</p>
+          <p>RayneOps is where I bring those interests together. At RayneOps, I put that way of thinking into practice by building websites that make it easier for businesses to present their work and for customers to connect with them.</p>
         </div>
       </section>
 
@@ -88,8 +88,9 @@ export default function FounderPage() {
       </section>
 
       <section className={`shell section ${styles.ecosystem}`} aria-labelledby="founder-ecosystem">
-        <p className="eyebrow">The RayneOps ecosystem</p>
+        <p className="eyebrow">RayneOps and other interests</p>
         <h2 id="founder-ecosystem">What I’m building.</h2>
+        <p className="lede">RayneOps provides website design and development. The other initiatives reflect my wider interests as a builder.</p>
         <dl className={styles.ecosystemList}>
           {ecosystem.map(({ name, detail, href }) => (
             <div key={name}>

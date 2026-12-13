@@ -52,7 +52,7 @@ export function ContactBanner() {
 
 export function Footer() {
   return <footer className="site-footer"><div className="shell">
-    <div className="footer-main"><div><Brand /><p>Web experiences, AI automation and growth systems.</p></div><nav aria-label="Footer">{navigation.map(({ href, label }) => <Link key={href} href={href}>{label}</Link>)}<Link href="/contact">Contact</Link></nav></div>
+    <div className="footer-main"><div><Brand /><p>Premium website design and development.</p></div><nav aria-label="Footer">{navigation.map(({ href, label }) => <Link key={href} href={href}>{label}</Link>)}<Link href="/contact">Contact</Link></nav></div>
     <div className="footer-bottom"><span>© {new Date().getFullYear()} RayneOps</span><a href="#top">Back to top <ArrowRight size={14} aria-hidden /></a></div>
   </div></footer>;
 }

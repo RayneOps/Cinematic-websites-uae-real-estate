@@ -1,4 +1,4 @@
-import { Bot, Cable, Layers3, MousePointer2, ScanLine, Workflow } from "lucide-react";
+import { BedDouble, Building2, Gem, House, Layers3, RefreshCw, Smartphone } from "lucide-react";
 
 export const navigation = [
   { label: "Work", href: "/work" },
@@ -14,8 +14,8 @@ export const projects = [
     href: "/work/real-estate",
     image: "/demos/elan-estates/images/hero.webp",
     alt: "Illuminated waterfront residence and pool at dusk",
-    description: "An editorial property platform for a fictional Dubai brokerage, from browsing the collection to requesting a private viewing.",
-    capabilities: ["Property filters", "Listing galleries", "Viewing enquiries"],
+    description: "Shows how a real estate website can present residences, help buyers narrow a collection, and carry the selected property into a viewing enquiry.",
+    capabilities: ["Property presentation", "Discovery and filtering", "Listing enquiries"],
   },
   {
     title: "ATELIER NOVA",
@@ -23,8 +23,8 @@ export const projects = [
     href: "/work/architecture",
     image: "/demos/atelier-nova/images/still-house.webp",
     alt: "Low contemporary house with extensive glazing and a sheltered terrace",
-    description: "A portfolio for a fictional architecture studio, built around immersive photography, detailed project stories and service enquiries.",
-    capabilities: ["Project filtering", "Image galleries", "Service enquiries"],
+    description: "Shows how a studio website can turn a project portfolio into a set of editorial stories and give prospective clients a clear route to a consultation enquiry.",
+    capabilities: ["Project portfolios", "Editorial storytelling", "Consultation enquiries"],
   },
   {
     title: "MAISON AZURE",
@@ -32,23 +32,24 @@ export const projects = [
     href: "/work/hospitality",
     image: "/demos/maison-azure/images/hero.webp",
     alt: "A Mediterranean retreat above the coast",
-    description: "A fictional Mediterranean retreat with accommodation discovery, dining and experience pages, and a date-aware booking enquiry.",
-    capabilities: ["Stay filters", "Experience pages", "Booking enquiries"],
+    description: "Shows how a hospitality website can help guests compare accommodation, explore on-site experiences, and submit an enquiry with their preferred dates.",
+    capabilities: ["Accommodation discovery", "Guest experiences", "Booking enquiries"],
   },
 ];
 
 export const services = [
-  { id: "web", title: "Premium web design & development", icon: Layers3, description: "Build a fast, distinctive website that makes your offer clear and gives customers an easy way to take the next step." },
-  { id: "ai-automation", title: "AI-powered business automation", icon: ScanLine, description: "Use AI to classify incoming information, summarise documents and prepare responses for review where it saves your team time." },
-  { id: "agents", title: "AI agents & assistants", icon: Bot, description: "Give customers or staff a focused assistant that answers from approved information and hands exceptions to the right person." },
-  { id: "acquisition", title: "Lead generation & acquisition", icon: MousePointer2, description: "Connect landing pages, enquiry forms and follow-up so you can see where leads come from and respond promptly." },
-  { id: "workflows", title: "Business workflow automation", icon: Workflow, description: "Connect the tools your team already uses and automate repetitive routing, updates and handoffs." },
-  { id: "custom", title: "Custom digital solutions", icon: Cable, description: "Build a portal, dashboard or integration around a specific business problem and the people who need to solve it." },
+  { id: "web", title: "Business websites", icon: Layers3, description: "Give customers a clear picture of what you do, why it matters, and how to get in touch." },
+  { id: "premium", title: "Luxury & premium websites", icon: Gem, description: "Pair distinctive art direction with a fast, responsive website that reflects the care behind your brand." },
+  { id: "real-estate", title: "Real estate websites", icon: House, description: "Present properties with detailed listings, galleries and filters that help buyers find a home and enquire about it." },
+  { id: "architecture", title: "Architecture & interiors websites", icon: Building2, description: "Showcase completed work through project portfolios, editorial photography and a clear path to a consultation." },
+  { id: "hospitality", title: "Hospitality websites", icon: BedDouble, description: "Help guests compare rooms, discover experiences and enquire about a stay with their dates and preferences." },
+  { id: "redesign", title: "Website redesign & improvement", icon: RefreshCw, description: "Improve an existing site’s navigation, content and performance, with a clearer path to the actions that matter." },
+  { id: "responsive", title: "Mobile-first development", icon: Smartphone, description: "Build a website that is easy to use on a phone and adapts naturally to tablets and larger screens." },
 ];
 
 export const process = [
-  { title: "Discover", description: "Map the customer journey, workflow and constraints. Agree on what a better outcome looks like." },
-  { title: "Design", description: "Prototype the experience and define the data and integrations it will need." },
-  { title: "Build", description: "Implement the experience, connect the systems and test the work across devices." },
+  { title: "Discover", description: "Understand your audience, content and goals. Agree on what the website needs to do." },
+  { title: "Design", description: "Shape the site structure, visual direction and key pages." },
+  { title: "Build", description: "Develop the site and test its navigation, content and enquiry paths across devices." },
   { title: "Refine", description: "Use feedback and agreed measures to prioritise improvements after launch." },
 ];

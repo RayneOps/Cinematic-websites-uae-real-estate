@@ -1,50 +1,59 @@
 "use client";
 
-import { useState, useSyncExternalStore } from "react";
+import { useRef, useState, useSyncExternalStore } from "react";
 import type { FormEvent } from "react";
 import { ArrowUpRight, Copy } from "lucide-react";
+import { sendEnquiry } from "@/app/(flagship)/contact/actions";
 import { services } from "@/lib/content";
+import { enquiryLimits, formatEnquiry, validateEnquiry } from "@/lib/enquiry";
 
 const subscribe = () => () => {};
 const clientSnapshot = () => true;
 const serverSnapshot = () => false;
 
-export function ContactForm({ initialService }: { initialService: string }) {
+export function ContactForm({ initialService, canSend }: { initialService: string; canSend: boolean }) {
   const ready = useSyncExternalStore(subscribe, clientSnapshot, serverSnapshot);
+  const sending = useRef(false);
+  const [pending, setPending] = useState(false);
   const [brief, setBrief] = useState("");
   const [feedback, setFeedback] = useState("");
+  const [error, setError] = useState(false);
 
-  function prepareBrief(event: FormEvent<HTMLFormElement>) {
+  async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    const form = event.currentTarget;
-    const data = new FormData(form);
-    const read = (key: string) => String(data.get(key) ?? "").trim();
-    const service = services.find(({ id }) => id === read("service"));
-    const requiredTextFields = ["name", "company", "description"] as const;
+    if (sending.current) return;
 
-    for (const key of requiredTextFields) {
-      if (!read(key)) {
-        const field = form.elements.namedItem(key) as HTMLInputElement | HTMLTextAreaElement;
-        field.setCustomValidity("Please fill in this field.");
-        field.reportValidity();
-        return;
-      }
+    const submitter = (event.nativeEvent as SubmitEvent).submitter as HTMLButtonElement | null;
+    const data = new FormData(event.currentTarget);
+    const enquiry = validateEnquiry(data);
+    if (!enquiry) {
+      setError(true);
+      setFeedback("Check your email address and complete the required fields.");
+      return;
     }
 
-    if (!service && read("service") !== "unsure") return;
+    if (!canSend || submitter?.value === "copy") {
+      setBrief(formatEnquiry(enquiry));
+      setError(false);
+      setFeedback("Your brief is ready to copy. It has not been sent.");
+      return;
+    }
 
-    setFeedback("Your brief is ready to copy.");
-    setBrief([
-      "RayneOps project enquiry",
-      "",
-      `Name: ${read("name")}`,
-      `Business email: ${read("email")}`,
-      `Company: ${read("company")}`,
-      `Service: ${service?.title ?? "I’m not sure yet"}`,
-      "",
-      "Project description",
-      read("description"),
-    ].join("\n"));
+    sending.current = true;
+    setPending(true);
+    setFeedback("");
+    setBrief("");
+    try {
+      const result = await sendEnquiry(data);
+      setError(!result.ok);
+      setFeedback(result.message);
+    } catch {
+      setError(true);
+      setFeedback("Email delivery could not be confirmed. You can prepare a copy of your brief.");
+    } finally {
+      sending.current = false;
+      setPending(false);
+    }
   }
 
   async function copyBrief() {
@@ -57,29 +66,33 @@ export function ContactForm({ initialService }: { initialService: string }) {
   }
 
   return <div className="form-panel">
-    <form onSubmit={prepareBrief} onChange={(event) => {
-      const field = event.target;
-      if (field instanceof HTMLInputElement || field instanceof HTMLTextAreaElement) field.setCustomValidity("");
-      if (brief) {
-        setBrief("");
-        setFeedback("");
-      }
+    <form onSubmit={submit} onChange={() => {
+      setBrief("");
+      setFeedback("");
+      setError(false);
     }}>
-      <noscript>Enable JavaScript to prepare an enquiry brief.</noscript>
-      <fieldset className="form-grid" disabled={!ready}>
-        <label>Full name<input name="name" autoComplete="name" placeholder="Your name" maxLength={100} required /></label>
-        <label>Business email<input name="email" type="email" autoComplete="email" placeholder="you@company.com" maxLength={254} required /></label>
-        <label>Company<input name="company" autoComplete="organization" placeholder="Company name" maxLength={150} required /></label>
-        <label>Service interest<select name="service" defaultValue={initialService} required>
+      <noscript>Enable JavaScript to use the enquiry form.</noscript>
+      <fieldset className="form-grid" disabled={!ready || pending}>
+        <label>Full name<input name="name" autoComplete="name" placeholder="Your name" maxLength={enquiryLimits.name} required /></label>
+        <label>Business email<input name="email" type="email" autoComplete="email" placeholder="you@company.com" maxLength={enquiryLimits.email} required /></label>
+        <label>Company (optional)<input name="company" autoComplete="organization" placeholder="Company name" maxLength={enquiryLimits.company} /></label>
+        <label>Website type or service<select name="service" defaultValue={initialService} required>
           <option value="" disabled>Select a service</option>
           {services.map(({ id, title }) => <option key={id} value={id}>{title}</option>)}
           <option value="unsure">I’m not sure yet</option>
         </select></label>
-        <label className="form-wide">Project description<textarea name="description" rows={6} placeholder="Tell us about your goals, timing and what you’d like to improve." maxLength={3000} required /></label>
+        <label className="form-wide">Budget (optional)<input name="budget" placeholder="Estimated range and currency" maxLength={enquiryLimits.budget} /></label>
+        <label className="form-wide">Project description<textarea name="description" rows={6} placeholder="Tell us about your goals, timing and what you’d like to improve." maxLength={enquiryLimits.description} required /></label>
+        {canSend && <div hidden><label>Leave this field blank<input name="website_url" tabIndex={-1} autoComplete="off" /></label></div>}
       </fieldset>
-      <button className="action action-primary" type="submit" disabled={!ready}>Prepare enquiry <ArrowUpRight size={17} aria-hidden /></button>
+      <div className="contact-actions">
+        <button className="action action-primary" type="submit" value={canSend ? "send" : "copy"} disabled={!ready || pending}>
+          {pending ? "Sending…" : canSend ? "Send website enquiry" : "Prepare a brief"} <ArrowUpRight size={17} aria-hidden />
+        </button>
+        {canSend && <button className="action action-secondary" type="submit" value="copy" disabled={!ready || pending}>Prepare a copy</button>}
+      </div>
     </form>
-    <p className="form-feedback" role="status">{feedback}</p>
+    <p className="form-feedback" role={error ? "alert" : "status"}>{feedback}</p>
     {brief && <div className="brief">
       <label>Enquiry brief<textarea readOnly value={brief} rows={9} /></label>
       <button type="button" onClick={copyBrief} className="action action-secondary">Copy brief <Copy size={16} aria-hidden /></button>
