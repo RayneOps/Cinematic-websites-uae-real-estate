@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { ArrowDown, Check } from "lucide-react";
+import { FounderIntro } from "@/components/founder-intro";
 import { ButtonLink, ContactBanner, Process, ProjectGrid, ServiceGrid, TextLink } from "@/components/flagship";
 
 export default function Home() {
@@ -36,6 +37,7 @@ export default function Home() {
     </section>
 
     <section className="panel section"><div className="shell"><p className="eyebrow">Our process</p><h2>How we work.</h2><Process /></div></section>
+    <FounderIntro />
     <ContactBanner />
   </>;
 }

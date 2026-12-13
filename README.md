@@ -22,7 +22,7 @@ npm start
 
 | Experience | Entry | Subpages |
 | --- | --- | --- |
-| RayneOps | `/` | `/work`, `/services`, `/about`, `/contact` |
+| RayneOps | `/` | `/work`, `/services`, `/about`, `/founder`, `/contact` |
 | ÉLAN Estates | `/work/real-estate` | `collection`, `residences/[slug]`, `about`, `contact` |
 | ATELIER NOVA | `/work/architecture` | `projects`, `projects/[slug]`, `studio`, `services`, `contact` |
 | MAISON AZURE | `/work/hospitality` | `stays`, `stays/[slug]`, `experiences`, `dining`, `gallery`, `our-story`, `contact` |
@@ -35,6 +35,7 @@ Subpages for each demo are relative to its entry route. Existing enquiry and fil
 - Each other route group in `app/` delegates to the corresponding source under `demos/`. Separate root layouts preserve each brand’s global CSS, fonts and navigation. Navigation between root layouts loads a new document.
 - `demos/` holds each demo’s page, component and data source, plus its local fonts and attribution. All three use the root dependencies and configuration.
 - `public/demos/<demo>/` holds the photos and icons served by the root app.
+- `public/brand/founder-portrait.webp` is the shared founder image. Replace the temporary graphic with an approved photograph and update its alt text in `components/founder-intro.tsx`. Use a portrait crop with the subject near the centre so it also works as a square thumbnail.
 
 ## Vercel
 
